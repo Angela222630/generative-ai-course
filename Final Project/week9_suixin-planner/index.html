@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隨心計畫室</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>隨心計畫室</h1>
+    <button id="add-task" type="button">＋ 新增待辦</button>
+    <section id="task-list" aria-label="待辦清單"></section>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">新增待辦</h2>
+
+    <form id="task-form">
+      <label for="task-name">事情名稱</label>
+      <input id="task-name" name="name" type="text" required>
+
+      <label for="task-due">截止日期（選填）</label>
+      <input id="task-due" name="due" type="datetime-local">
+
+      <details id="step-fields">
+        <summary>第一步與希望完成的時間</summary>
+
+        <label for="task-step">第一步（選填）</label>
+        <input id="task-step" name="step" type="text"
+               placeholder="例如：下載檔案">
+
+        <label for="task-target">希望完成的時間（選填）</label>
+        <input id="task-target" name="target" type="text"
+               placeholder="例如：今晚">
+      </details>
+
+      <label for="task-progress">做到哪裡（選填）</label>
+      <textarea id="task-progress" name="progress" rows="2"
+                placeholder="例如：正面已排好，還要處理圖片"></textarea>
+
+      <button id="cancel-task" type="button">取消</button>
+      <button type="submit">儲存</button>
+    </form>
+  </dialog>
+</body>
+</html>
