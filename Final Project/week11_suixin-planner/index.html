@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隨心計畫室</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>隨心計畫室</h1>
+
+    <section id="page-companion" class="page-section" data-page="companion" aria-labelledby="companion-heading">
+      <div class="companion-header">
+        <div class="companion-identity">
+          <span class="companion-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+              <path d="M32 6L39.6 21.4L56.6 23.9L44.3 35.9L47.2 52.8L32 44.8L16.8 52.8L19.7 35.9L7.4 23.9L24.4 21.4L32 6Z" fill="#E8BD70" stroke="#E8BD70" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="26.5" cy="30.5" r="2.2" fill="#0C1A2D"/>
+              <circle cx="37.5" cy="30.5" r="2.2" fill="#0C1A2D"/>
+              <path d="M28.5 35.5C29.8 37 34.2 37 35.5 35.5" stroke="#0C1A2D" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="companion-heading" class="page-title companion-name">隨心夥伴</h2>
+            <p class="companion-status">介面預覽・AI 尚未串接</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" aria-label="聊天訊息區">
+        <div class="chat-welcome">
+          <div class="welcome-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="72" height="72" fill="none">
+              <path d="M32 6L39.6 21.4L56.6 23.9L44.3 35.9L47.2 52.8L32 44.8L16.8 52.8L19.7 35.9L7.4 23.9L24.4 21.4L32 6Z" fill="#E8BD70" stroke="#E8BD70" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="26.5" cy="30.5" r="2.2" fill="#0C1A2D"/>
+              <circle cx="37.5" cy="30.5" r="2.2" fill="#0C1A2D"/>
+              <path d="M28.5 35.5C29.8 37 34.2 37 35.5 35.5" stroke="#0C1A2D" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="welcome-greeting">今天過得怎麼樣？</p>
+          <p class="welcome-subtitle">開心的事、煩惱的事，或是突然想到的小事，都可以在這裡分享。</p>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-composer" aria-label="聊天輸入區">
+        <p id="chat-preview-note" class="chat-preview-note">目前為介面預覽，尚未串接 AI（送出功能已暫時停用）</p>
+        <div class="chat-input-row">
+          <label class="visually-hidden" for="chat-input">聊天內容</label>
+          <textarea id="chat-input" name="message" rows="1" placeholder="想到什麼就說吧……"></textarea>
+          <button id="chat-send" type="submit" disabled aria-describedby="chat-preview-note" title="目前為介面預覽，AI 尚未串接">送出</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="page-plan" class="page-section" data-page="plan" aria-labelledby="plan-heading" hidden>
+      <h2 id="plan-heading" class="page-title">計畫</h2>
+      <p id="plan-notice" class="plan-notice" role="status" hidden></p>
+      <button id="add-task" type="button">＋ 新增待辦</button>
+      <section id="task-list" aria-label="待辦清單"></section>
+    </section>
+
+    <section id="page-sky" class="page-section" data-page="sky" aria-labelledby="sky-heading" hidden>
+      <div class="sky-header">
+        <h2 id="sky-heading" class="page-title">我的星空</h2>
+        <p id="sky-count" class="sky-count">已點亮 0 顆星星</p>
+      </div>
+
+      <div id="sky-canvas" class="sky-canvas" aria-label="個人星空圖">
+        <div class="sky-decorations" aria-hidden="true">
+          <span class="deco-star" style="left: 16%; top: 22%;"></span>
+          <span class="deco-star" style="left: 78%; top: 18%;"></span>
+          <span class="deco-star" style="left: 34%; top: 64%;"></span>
+          <span class="deco-star" style="left: 85%; top: 56%;"></span>
+          <span class="deco-star" style="left: 20%; top: 82%;"></span>
+          <span class="deco-star" style="left: 63%; top: 84%;"></span>
+        </div>
+        <div id="sky-stars" class="sky-stars" aria-label="已完成的任務星星"></div>
+        <div id="sky-empty" class="sky-empty">
+          <p class="sky-empty-title">這片夜空正安靜等著你</p>
+          <p class="sky-empty-desc">每完成一件待辦，就會有一顆微小的星光在這裡亮起。</p>
+        </div>
+      </div>
+
+      <div id="sky-detail" class="sky-detail" aria-live="polite">
+        <p class="sky-detail-hint">點擊星空中的微光星點，查看任務名稱與完成日期。</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="頁面導覽">
+    <div class="bottom-nav-inner">
+      <button class="nav-button" type="button" data-target="companion" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>陪伴</span>
+      </button>
+      <button class="nav-button" type="button" data-target="plan">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6h11M9 12h11M9 18h11"/>
+          <path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>
+        </svg>
+        <span>計畫</span>
+      </button>
+      <button class="nav-button" type="button" data-target="sky">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.8L12 3z"/>
+        </svg>
+        <span>星空</span>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">新增待辦</h2>
+
+    <form id="task-form">
+      <label for="task-name">事情名稱</label>
+      <input id="task-name" name="name" type="text" required>
+
+      <label for="task-due">截止日期（選填）</label>
+      <input id="task-due" name="due" type="datetime-local">
+
+      <details id="step-fields">
+        <summary>第一步與希望完成的時間</summary>
+
+        <label for="task-step">第一步（選填）</label>
+        <input id="task-step" name="step" type="text"
+               placeholder="例如：下載檔案">
+
+        <label for="task-target">希望完成的時間（選填）</label>
+        <input id="task-target" name="target" type="text"
+               placeholder="例如：今晚">
+      </details>
+
+      <label for="task-progress">做到哪裡（選填）</label>
+      <textarea id="task-progress" name="progress" rows="2"
+                placeholder="例如：正面已排好，還要處理圖片"></textarea>
+
+      <button id="cancel-task" type="button">取消</button>
+      <button type="submit">儲存</button>
+    </form>
+  </dialog>
+
+  <dialog id="complete-dialog" aria-labelledby="complete-dialog-title">
+    <h2 id="complete-dialog-title">完成這項任務？</h2>
+    <p id="complete-dialog-desc" class="complete-dialog-desc"></p>
+    <div class="dialog-actions">
+      <button id="cancel-complete" type="button">先等等</button>
+      <button id="confirm-complete" type="button" class="primary-action">確認完成</button>
+    </div>
+  </dialog>
+</body>
+</html>
